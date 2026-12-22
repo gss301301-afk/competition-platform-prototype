@@ -10,9 +10,19 @@ https://gss301301-afk.github.io/competition-platform-prototype/
 
 直接使用浏览器打开根目录的 `index.html` 即可，无需安装项目依赖。3D 星球通过 CDN 加载 Three.js，预览时需要联网。
 
-## 当前版本：Prototype v1.2
+## 当前版本 v1.3
 
-通过页面顶部的端口切换栏，在学生端、组织者端和管理员端之间切换；三个端共用同一网址。
+点击右上角姓名切换工作台，手机端点击左上角菜单展开导航。
+
+- [学生工作台](https://gss301301-afk.github.io/competition-platform-prototype/#student/desk) 支持勾选本周任务、查看备赛进度、收藏竞赛。侧栏「星球首页」保留原三维星图。
+- [组织者工作台](https://gss301301-afk.github.io/competition-platform-prototype/#organizer/orgHome) 展示赛事统计、七日浏览趋势、待处理事项和最近竞赛。
+- [管理员工作台](https://gss301301-afk.github.io/competition-platform-prototype/#admin/adminHome) 支持切换访问趋势周期、竞赛和组织审核。点击「采集中心」展开采集子菜单。
+
+所有数据为界面演示样例。工作台勾选和收藏仅在本次打开期间有效。身份切换不执行实际鉴权，发布、审核和 AI 未接真实接口。
+
+工作台交互在 campus.js，样式在 campus.css。校园横幅为 AI 生成，图标来自 Lucide，许可见 lucide-LICENSE.txt。
+
+## 原有功能
 
 ### 学生端
 - 竞赛广场：首页概览、统计卡片、热门竞赛
