@@ -76,10 +76,10 @@
  <div class="section-head"><h3>热门竞赛推荐</h3><span>根据热度与报名状态整理　·　<a href="#" onclick="switchView('discover');return false" style="color:#4169e1;text-decoration:none">查看全部 →</a></span></div>
  <div class="cards" id="hotCards"></div>
 </section>
-<section class="view" id="discover"><div class="welcome"><div><div class="eyebrow">COMPETITION DIRECTORY</div><h1>竞赛发现</h1><p>按名称、类别和报名状态筛选，找到适合自己的赛事。</p></div></div><div class="filters"><div class="search"><input id="searchInput" placeholder="搜索竞赛名称或关键词…" oninput="renderCards()"></div><button class="filter selected" data-filter="全部" onclick="setFilter(this)">全部</button><button class="filter" data-filter="程序设计" onclick="setFilter(this)">程序设计</button><button class="filter" data-filter="人工智能" onclick="setFilter(this)">人工智能</button><button class="filter" data-filter="学科综合" onclick="setFilter(this)">学科综合</button><button class="filter" data-filter="创新创业" onclick="setFilter(this)">创新创业</button></div><div class="cards" id="allCards"></div></section>
-<section class="view" id="ai"><div class="welcome"><div><div class="eyebrow">AI COMPETITION ASSISTANT</div><h1>AI 智能助手</h1><p>围绕竞赛选择、备赛规划与报名流程，提供智能问答支持。</p></div></div><div class="chatbox"><div style="font-weight:700">✦ 竞赛星图 AI 助手</div><div class="bubble">你好！我是竞赛星图 AI 助手。你可以告诉我你的专业、兴趣或目标，我会帮你分析适合参加的竞赛。</div><div id="chatMessages"></div><div class="chat-input"><input id="chatInput" placeholder="例如：我是软件工程专业，想参加 Java 类竞赛…" onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">发送</button></div><p style="font-size:11px;margin-bottom:0">原型演示：当前为交互示意，正式项目将连接后端 AI 服务。</p></div></section>
-<section class="view" id="signup"><div class="welcome"><div><div class="eyebrow">MY COMPETITIONS</div><h1>我的报名</h1><p>统一查看已报名竞赛与参与进度。</p></div></div><div class="subpage"><h2>报名记录</h2><p>登录后可查看个人竞赛报名、审核状态及相关操作。</p><div class="feature-grid"><div class="feature">▤<b>报名信息</b><span>查看报名赛事与提交资料</span></div><div class="feature">◷<b>进度跟踪</b><span>掌握审核与赛事进度</span></div><div class="feature">♙<b>个人资料</b><span>维护个人及团队信息</span></div></div></div></section>
-<section class="view" id="org"><div class="welcome"><div><div class="eyebrow">ORGANIZATION WORKSPACE</div><h1>组织中心</h1><p>面向竞赛主办方与组织者的赛事管理空间。</p></div><button class="primary" onclick="toast('已打开组织申请流程（原型演示）')">申请创建组织</button></div><div class="subpage"><h2>组织工作台</h2><p>组织审核通过后，可在此发布竞赛、管理赛事信息与成员。</p><div class="feature-grid"><div class="feature">◈<b>组织资料</b><span>维护组织基本信息与成员</span></div><div class="feature">＋<b>竞赛发布</b><span>创建、编辑和提交竞赛</span></div><div class="feature">▤<b>赛事管理</b><span>查看报名情况与赛事状态</span></div></div></div></section>
+<section class="view" id="discover"><div class="welcome"><div><div class="eyebrow">COMPETITION DIRECTORY</div><h1>竞赛中心</h1></div></div><div class="filters"><div class="search"><input id="searchInput" placeholder="搜索竞赛名称或关键词…" oninput="renderCards()"></div><button class="filter selected" data-filter="全部" onclick="setFilter(this)">全部</button><button class="filter" data-filter="程序设计" onclick="setFilter(this)">程序设计</button><button class="filter" data-filter="人工智能" onclick="setFilter(this)">人工智能</button><button class="filter" data-filter="学科综合" onclick="setFilter(this)">学科综合</button><button class="filter" data-filter="创新创业" onclick="setFilter(this)">创新创业</button></div><div class="cards" id="allCards"></div></section>
+<section class="view" id="ai"><div class="welcome"><div><div class="eyebrow">AI COMPETITION ASSISTANT</div><h1>AI 智能助手</h1></div></div><div class="chatbox"><div style="font-weight:700">✦ 竞赛星图 AI 助手</div><div class="bubble">你好！我是竞赛星图 AI 助手。你可以告诉我你的专业、兴趣或目标，我会帮你分析适合参加的竞赛。</div><div id="chatMessages"></div><div class="chat-input"><input id="chatInput" placeholder="例如：我是软件工程专业，想参加 Java 类竞赛…" onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">发送</button></div><p style="font-size:11px;margin-bottom:0">原型演示：当前为交互示意，正式项目将连接后端 AI 服务。</p></div></section>
+<section class="view" id="signup"><div class="welcome"><div><div class="eyebrow">MY COMPETITIONS</div><h1>我的报名</h1></div></div><div class="subpage"><h2>报名记录</h2><p>登录后可查看个人竞赛报名、审核状态及相关操作。</p><div class="feature-grid"><div class="feature">▤<b>报名信息</b><span>查看报名赛事与提交资料</span></div><div class="feature">◷<b>进度跟踪</b><span>掌握审核与赛事进度</span></div><div class="feature">♙<b>个人资料</b><span>维护个人及团队信息</span></div></div></div></section>
+<section class="view" id="org"><div class="welcome"><div><div class="eyebrow">ORGANIZATION WORKSPACE</div><h1>组织中心</h1></div><button class="primary" onclick="toast('已打开组织申请流程（原型演示）')">申请创建组织</button></div><div class="subpage"><h2>组织工作台</h2><p>组织审核通过后，可在此发布竞赛、管理赛事信息与成员。</p><div class="feature-grid"><div class="feature">◈<b>组织资料</b><span>维护组织基本信息与成员</span></div><div class="feature">＋<b>竞赛发布</b><span>创建、编辑和提交竞赛</span></div><div class="feature">▤<b>赛事管理</b><span>查看报名情况与赛事状态</span></div></div></div></section>
 <section class="view" id="admin"><div class="welcome"><div><div class="eyebrow">PLATFORM ADMINISTRATION</div><h1>管理控制台</h1><p>平台运营管理与内容审核入口。</p></div></div><div class="subpage"><h2>平台管理</h2><p>管理员可对平台用户、组织申请、竞赛内容及分类进行统一管理。</p><div class="feature-grid"><div class="feature">♙<b>用户管理</b><span>用户信息与角色权限</span></div><div class="feature">✓<b>内容审核</b><span>竞赛发布与组织申请审核</span></div><div class="feature">▦<b>分类管理</b><span>竞赛分类及平台基础数据</span></div></div></div></section>
 <section class="view" id="roleWorkspace"><div class="welcome"><div><div class="eyebrow" id="workspaceEyebrow">WORKSPACE</div><h1 id="workspaceTitle">工作台</h1><p id="workspaceDesc"></p></div><button class="primary" id="workspaceAction" onclick="toast('此操作为原型演示')">新建</button></div><div class="subpage" id="workspaceBody"></div></section>
 </div></main></div><div class="toast" id="toast"></div>
@@ -163,12 +163,12 @@ const prompts=document.createElement('div');prompts.className='filters';for(cons
 route=function(){originalRoute();const student=!/^#(admin|organizer)(\/|$)/.test(location.hash);document.body.classList.toggle('student-mode',student);brand.hidden=topnav.hidden=!student;brand.style.display=student?'inline-flex':'none';topnav.style.display=student?'flex':'none';if(student){const id=location.hash.split('/')[1]||'home';topnav.innerHTML=nav.map(([k,,t])=>links(k,t,k===id?'active':'')).join('');el('bell').onclick=()=>modal('消息通知','<p>演示通知：请关注收藏赛事的日期变化。</p>'+links('calendar','查看竞赛日历','minor'));el('picker').innerHTML=links('profile','个人中心')+links('orgHome','主办方工作台')+links('adminHome','管理员工作台')+'<small>学生端 v1.5 · 演示数据</small>'}else{el('picker').innerHTML=Object.values(portals).map(([role,,items])=>links(items[0][0],role+'工作台')).join('')}renderCards()};
 
 const esc15=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-let logged=sessionStorage.getItem('demoLogin')==='yes',scope='本校',teamQuery='',eventFilter=-1;
+let logged=true,scope='本校',teamQuery='',eventFilter=-1;
 let teamData=[{title:'计算机设计大赛小队',event:1,scope:'本校',skills:'Vue、UI设计',count:2,max:3,kind:'正式参赛',desc:'寻找前端方向同学，校内协作。'},{title:'蓝桥杯交流小组',event:0,scope:'本校',skills:'Java、算法',count:2,max:4,kind:'备赛互助',desc:'个人赛交流，不代表正式组队。'},{title:'AI应用创新团队',event:3,scope:'省内',skills:'Python、AI',count:2,max:4,kind:'正式参赛',desc:'示例：仅在赛事允许跨校时招募。'}];
 let applications=new Map(), records=new Set(), avatar='';
 function requireLogin(fn){if(logged){fn();return}modal('登录 / 注册（演示）','<p>公开信息可直接浏览。个人操作需要登录。</p><label>昵称 <input id="demoName" value="林同学"></label><p><button class="blue" onclick="demoLogin()">体验登录</button></p><small>仅模拟登录，不提交真实密码。</small>')}
 window.demoLogin=()=>{logged=true;sessionStorage.setItem('demoLogin','yes');pop.close();route();toast('已进入演示账号')};
-window.demoLogout=()=>{logged=false;sessionStorage.removeItem('demoLogin');go('home');route();toast('已退出演示账号')};
+window.demoLogout=()=>{logged=false;sessionStorage.removeItem('demoLogin');location.hash='#portal';route();toast('已退出演示账号')};
 window.teamScope15=s=>{scope=s;eventFilter=-1;route()};
 window.teamEvent15=i=>{eventFilter=i;scope='全部';go('teams')};
 window.teamApply15=i=>requireLogin(()=>{applications.set(i,'待审核');route();toast('已提交模拟申请')});
@@ -176,12 +176,12 @@ window.teamReview15=(i,ok)=>{applications.set(i,ok?'已通过':'已拒绝');rout
 window.teamClose15=i=>{teamData[i].closed=!teamData[i].closed;route()};
 window.teamPublish15=()=>requireLogin(()=>{modal('发布招募','<form id="teamForm" class="profile-fields"><label>队伍名称<input name="title" required maxlength="50"></label><label>关联竞赛<select name="event">'+competitions.map((c,i)=>'<option value="'+i+'">'+esc15(c.name)+'</option>').join('')+'</select></label><label>范围<select name="scope"><option>本校</option><option>省内</option></select></label><label>类型<select name="kind"><option>正式参赛</option><option>备赛互助</option></select></label><label>技能要求<input name="skills" required></label><label>总人数<input name="max" type="number" min="2" max="10" value="3" required></label><label>简介<input name="desc" required></label><label><input type="checkbox" required style="width:auto"> 已确认赛事允许所选组队方式及范围</label><button class="blue">发布</button></form>');el('teamForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));teamData.push({...d,event:+d.event,max:+d.max,count:1,owner:true});pop.close();scope='全部';eventFilter=-1;route();toast('演示招募已发布')}});
 function teamCards(list){return '<div class="cards">'+list.map(t=>{const i=teamData.indexOf(t);return '<article class="comp-card"><div class="card-top"><span class="category">'+esc15(t.scope)+' · '+esc15(t.kind)+'</span><span class="status">'+(t.closed?'已关闭':'招募中')+'</span></div><h4>'+esc15(t.title)+'</h4><p>'+esc15(competitions[t.event]?.name)+'</p><p class="desc">'+esc15(t.desc)+'</p><p>'+esc15(t.skills)+'</p><div class="card-foot"><b>'+t.count+'/'+t.max+' 人</b>'+(t.owner?'<button class="minor" onclick="teamClose15('+i+')">'+(t.closed?'重新开放':'关闭招募')+'</button>':t.closed||t.count>=t.max?'': '<button class="minor" onclick="teamApply15('+i+')" '+(applications.has(i)?'disabled':'')+'>'+(applications.get(i)||'申请加入')+'</button>')+'</div></article>'}).join('')+'</div>'}
-pages.teams=()=>box('组队大厅','<p>优先寻找本校伙伴，跨校组队须符合赛事规则。以下为演示招募。</p><div class="filters">'+['本校','省内','全部'].map(s=>'<button class="filter '+(scope===s?'selected':'')+'" onclick="teamScope15(\''+s+'\')">'+s+'</button>').join('')+'<input id="teamSearch" placeholder="搜索队伍或技能" value="'+esc15(teamQuery)+'"></div><div id="teamResults">'+teamCards(teamData.filter(t=>(scope==='全部'||t.scope===scope)&&(eventFilter<0||t.event===eventFilter)&&(t.title+t.skills).includes(teamQuery)))+'</div>','<button class="blue" onclick="teamPublish15()">＋ 发布招募</button>');
+pages.teams=()=>box('组队大厅','<p>跨校组队须符合赛事规则。</p><div class="filters">'+['本校','省内','全部'].map(s=>'<button class="filter '+(scope===s?'selected':'')+'" onclick="teamScope15(\''+s+'\')">'+s+'</button>').join('')+'<input id="teamSearch" placeholder="搜索队伍或技能" value="'+esc15(teamQuery)+'"></div><div id="teamResults">'+teamCards(teamData.filter(t=>(scope==='全部'||t.scope===scope)&&(eventFilter<0||t.event===eventFilter)&&(t.title+t.skills).includes(teamQuery)))+'</div>','<button class="blue" onclick="teamPublish15()">＋ 发布招募</button>');
 const calendar15=pages.calendar,show15=showEvent,save15=save,follow15=studentFollow;
 save=function(i){requireLogin(()=>save15(i))};window.studentFollow=i=>requireLogin(()=>follow15(i));
 showEvent=function(i){show15(i);if(competitions[i]){const b=document.createElement('button');b.className='minor';b.textContent='寻找队友 / 交流伙伴';b.onclick=()=>goTeam(i);pop.append(b)}};
 function goTeam(i){pop.close();teamEvent15(i)}
-pages.saved=()=>{if(!logged)return box('我的竞赛','<p>登录后管理收藏、关注、队伍及日程。</p><button class="blue" onclick="demoLogin()">体验登录</button>');const tabs=[['saved','收藏'],['follow','关注'],['teams','我的队伍'],['apply','申请记录'],['signup','参赛记录'],['calendar','个人日历'],['history','浏览历史']];let body=mineTab==='calendar'?calendar15():mineTab==='teams'?teamCards(teamData.filter(t=>t.owner||applications.get(teamData.indexOf(t))==='已通过')):mineTab==='apply'?table(['队伍','申请状态'],[...applications].map(([i,s])=>[esc15(teamData[i].title),s])):mineTab==='signup'?'<select id="recordSelect">'+competitions.map((c,i)=>'<option value="'+i+'">'+esc15(c.name)+'</option>').join('')+'</select> <button class="blue" onclick="record15()">添加参赛记录</button><p>手动记录，不代表官方报名成功。</p>'+[...records].map(i=>'<p>'+esc15(competitions[i].name)+'</p>').join(''): '<div class="cards">'+[...(mineTab==='follow'?follows:mineTab==='history'?history:saved)].map(i=>card(competitions[i])).join('')+'</div>';return box('我的竞赛','<div class="tabs" style="flex-wrap:wrap">'+tabs.map(([k,t])=>'<button class="'+(mineTab===k?'blue':'')+'" onclick="studentMine(\''+k+'\')">'+t+'</button>').join('')+'</div>'+body)};
+pages.saved=()=>{const tabs=[['saved','收藏'],['follow','关注'],['teams','我的队伍'],['apply','申请记录'],['signup','参赛记录'],['calendar','个人日历'],['history','浏览历史']];let body=mineTab==='calendar'?calendar15():mineTab==='teams'?teamCards(teamData.filter(t=>t.owner||applications.get(teamData.indexOf(t))==='已通过')):mineTab==='apply'?table(['队伍','申请状态'],[...applications].map(([i,s])=>[esc15(teamData[i].title),s])):mineTab==='signup'?'<select id="recordSelect">'+competitions.map((c,i)=>'<option value="'+i+'">'+esc15(c.name)+'</option>').join('')+'</select> <button class="blue" onclick="record15()">添加参赛记录</button><p>手动记录，不代表官方报名成功。</p>'+[...records].map(i=>'<p>'+esc15(competitions[i].name)+'</p>').join(''): '<div class="cards">'+[...(mineTab==='follow'?follows:mineTab==='history'?history:saved)].map(i=>card(competitions[i])).join('')+'</div>';return box('我的竞赛','<div class="tabs" style="flex-wrap:wrap">'+tabs.map(([k,t])=>'<button class="'+(mineTab===k?'blue':'')+'" onclick="studentMine(\''+k+'\')">'+t+'</button>').join('')+'</div>'+body)};
 window.record15=()=>{records.add(+el('recordSelect').value);route()};
 const profile15=pages.profile;
 pages.profile=()=>logged?profile15()+'<section class="block"><h2>头像与账号</h2><p><img id="avatar15" alt="头像预览" style="width:72px;height:72px;object-fit:cover;border-radius:50%;background:#e5ece5" '+(avatar?'src="'+avatar+'"':'')+'></p><input type="file" accept="image/*" onchange="avatarChange15(this)"><p><button class="secondary" onclick="modal(\'账号安全（演示）\',\'<p>正式系统接入后支持修改密码和邮箱验证。</p>\')">账号安全</button> <button class="secondary" onclick="modal(\'通知设置\',\'<label><input type=checkbox checked>竞赛提醒</label><p><label><input type=checkbox checked>组队通知</label></p>\')">通知设置</button> <button class="secondary" onclick="demoLogout()">退出登录</button></p></section>':box('个人中心','<button class="blue" onclick="demoLogin()">体验登录</button>');
@@ -191,12 +191,27 @@ const clock=el('clock15'),colors=['#e7a17d','#8dbcb1','#a5a0d7','#e5c36c','#88a9
 clock.innerHTML='<circle cx="130" cy="130" r="116" fill="#fffdf8" stroke="#c4d1cb"/>'+Array.from({length:60},(_,i)=>'<line x1="130" y1="18" x2="130" y2="'+(i%5===0?29:23)+'" stroke="#54675f" transform="rotate('+i*6+' 130 130)"/>').join('')+competitions.map((c,i)=>'<g role="button" tabindex="0" aria-label="'+esc15(c.name)+'" onclick="showEvent('+i+')" onkeydown="if(event.key===\'Enter\')showEvent('+i+')" style="cursor:pointer"><circle cx="'+(130+75*Math.sin(i*Math.PI/3))+'" cy="'+(130-75*Math.cos(i*Math.PI/3))+'" r="17" fill="'+colors[i]+'"><title>'+esc15(c.name)+'</title></circle></g>').join('')+'<g id="hands15"><path id="hour15" d="M130 130V77" stroke="#293b35" stroke-width="5" stroke-linecap="round"/><path id="minute15" d="M130 130V48" stroke="#293b35" stroke-width="3" stroke-linecap="round"/><path id="second15" d="M130 143V38" stroke="#c77f5d" stroke-width="1.5"/><circle cx="130" cy="130" r="5" fill="#293b35"/></g>';
 function tick15(){const d=new Date();for(const [id,a] of [['hour15',d.getHours()*30+d.getMinutes()/2],['minute15',d.getMinutes()*6+d.getSeconds()/10],['second15',d.getSeconds()*6]])el(id).setAttribute('transform','rotate('+a+' 130 130)')}tick15();setInterval(tick15,1000);
 el('clockEvents15').innerHTML=competitions.map((c,i)=>'<button class="minor" style="display:block;margin:5px 0;text-align:left" onclick="showEvent('+i+')"><span style="color:'+colors[i]+'">●</span> '+esc15(c.name)+' · '+esc15(c.date)+'</button>').join('');
-const route15=route;route=function(){route15();if(document.body.classList.contains('student-mode')){const id=location.hash.split('/')[1];if(['plans','desk','calendar'].includes(id)){mineTab=id==='calendar'?'calendar':'saved';go('saved');return}el('picker').innerHTML=(logged?links('profile','个人中心')+'<button onclick="demoLogout()">退出登录</button>':'<button onclick="demoLogin()">体验登录 / 注册</button>')+links('orgHome','主办方工作台')+links('adminHome','管理员工作台')+'<small>v1.5 · 演示数据</small>';if(!logged)el('who').innerHTML='游客 ▾';else if(avatar)el('who').innerHTML='<img alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover" src="'+avatar+'"> 林同学 ▾';el('homeTeams15').innerHTML=teamData.slice(0,3).map(t=>'<p><b>'+esc15(t.title)+'</b><br><small>'+esc15(t.scope)+' · '+esc15(t.skills)+'</small></p>').join('');if(el('teamSearch'))el('teamSearch').oninput=e=>{teamQuery=e.target.value;el('teamResults').innerHTML=teamCards(teamData.filter(t=>(scope==='全部'||t.scope===scope)&&(eventFilter<0||t.event===eventFilter)&&(t.title+t.skills).includes(teamQuery)))};el('bell').onclick=()=>requireLogin(()=>modal('消息通知','<p>示例：关注竞赛更新、组队申请结果。</p>'))}};
+const portal16=document.createElement('section');portal16.id='portal16';portal16.hidden=true;portal16.innerHTML='<div class="portal16-inner"><h1>竞赛星球</h1><p>高校竞赛信息聚合与智能服务平台</p><button class="blue" onclick="enterStudent16()">学生登录 / 注册（演示）</button> <button class="secondary" onclick="enterStudent16()">浏览学生端原型</button><p>'+links('orgHome','主办方入口','minor')+' '+links('adminHome','管理员入口','minor')+'</p></div>';document.body.append(portal16);window.enterStudent16=()=>{logged=true;go('home')};
+const route15=route;route=function(){const isPortal=location.hash==='#portal';document.body.classList.toggle('portal16-mode',isPortal);portal16.hidden=!isPortal;if(isPortal){pop.close();return}if(location.hash.startsWith('#student'))logged=true;route15();if(document.body.classList.contains('student-mode')){const id=location.hash.split('/')[1];if(['plans','desk','calendar'].includes(id)){mineTab=id==='calendar'?'calendar':'saved';go('saved');return}el('picker').innerHTML=(logged?links('profile','个人中心')+'<button onclick="demoLogout()">退出登录</button>':'<button onclick="demoLogin()">体验登录 / 注册</button>')+'<button onclick="location.hash=\'#portal\'">返回门户</button>'+links('orgHome','主办方工作台')+links('adminHome','管理员工作台')+'<small>v1.6 · 演示数据</small>';if(!logged)el('who').innerHTML='游客 ▾';else if(avatar)el('who').innerHTML='<img alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover" src="'+avatar+'"> 林同学 ▾';el('homeTeams15').innerHTML=teamData.slice(0,3).map(t=>'<p><b>'+esc15(t.title)+'</b><br><small>'+esc15(t.scope)+' · '+esc15(t.skills)+'</small></p>').join('');if(el('teamSearch'))el('teamSearch').oninput=e=>{teamQuery=e.target.value;el('teamResults').innerHTML=teamCards(teamData.filter(t=>(scope==='全部'||t.scope===scope)&&(eventFilter<0||t.event===eventFilter)&&(t.title+t.skills).includes(teamQuery)))};el('bell').onclick=()=>requireLogin(()=>modal('消息通知','<p>示例：关注竞赛更新、组队申请结果。</p>'))}};
 
 window.removeEventListener('hashchange',originalRoute);window.addEventListener('hashchange',route);if(!location.hash)location.hash='#student/home';route();
 })();
 </script>
-<script type="module">
+<style>
+.student-mode .star-stage{background:radial-gradient(ellipse at 50% 46%,#52688d 0%,#354667 38%,#28364e 70%,#263249 100%);transition:box-shadow .25s}
+.student-mode .star-stage:after{background:radial-gradient(ellipse,transparent 45%,#17223844 100%)}
+.student-mode .star-caption strong,.student-mode .star-caption span,.student-mode .star-help{color:#e0e9ff}
+.student-mode .star-stage.zoom-active{box-shadow:inset 0 0 0 2px #a5baff}
+.student-mode .star-section-head p,.student-mode .star-badge,.student-mode .star-caption{display:none}
+.student-mode #home .comp-card,.student-mode #home .block{transition:transform .25s,box-shadow .25s}
+.student-mode #home .comp-card:hover,.student-mode #home .block:hover{transform:translateY(-3px);box-shadow:0 12px 28px #344a3c15}
+.reveal16{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal16.visible16{opacity:1;transform:none}
+#portal16{position:fixed;inset:0;z-index:9999;background:#f8f5ed;display:grid;place-items:center;text-align:center}#portal16[hidden]{display:none}.portal16-inner{padding:32px;max-width:620px}.portal16-inner h1{font-size:52px;color:#426d60}.portal16-mode{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.reveal16{opacity:1;transform:none;transition:none}}
+</style><script>
+(function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible16');observer.unobserve(e.target)}}),{threshold:.08});function observe(){if(!document.body.classList.contains('student-mode'))return;document.querySelectorAll('#home .home15,#home .section-head,#home .cards').forEach(n=>{if(!n.classList.contains('reveal16')){n.classList.add('reveal16');observer.observe(n)}})}observe();window.addEventListener('hashchange',()=>requestAnimationFrame(observe))})();
+</script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const canvas=document.getElementById('competitionGlobe');
@@ -222,7 +237,7 @@ if(canvas){
 
  let seed=20261218;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- const palette=[0x91a5ff,0x788cff,0xa99aff,0x79c9ff,0x65d6d0,0xc0b8ff,0xffffff];
+ const palette=[0x9ab7ff,0x638bff,0xbc91ff,0x62d9ff,0x58e8d3,0xf3a6ff,0xffffff];
  function makeCloud(count,mode){
   const pos=[],col=[];
   for(let i=0;i<count;i++){
@@ -242,14 +257,14 @@ if(canvas){
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   const mat=new THREE.PointsMaterial({
-   size:mode==='shell'?.073:.052,
+   size:mode==='shell'?.085:.063,
    map:particleMap,vertexColors:true,transparent:true,opacity:mode==='shell'?.92:.58,
    alphaTest:.015,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true
   });
   const cloud=new THREE.Points(geo,mat);root.add(cloud);return cloud;
  }
- const innerCloud=makeCloud(5700,'volume');
- const outerCloud=makeCloud(6900,'shell');
+ const innerCloud=makeCloud(3100,'volume');
+ const outerCloud=makeCloud(4200,'shell');
 
  // A few larger, softer light particles add depth without drawing an artificial outline.
  const sparklePositions=[],sparkleColors=[];
@@ -282,7 +297,7 @@ if(canvas){
   mesh.position.copy(p);root.add(mesh);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:particleMap,color,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
   glow.position.copy(p);glow.scale.set(.43,.43,1);root.add(glow);
-  nodes.push({mesh,item,glow});
+  const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const lc=labelCanvas.getContext('2d');lc.font='bold 38px sans-serif';lc.textAlign='center';lc.textBaseline='middle';lc.shadowColor='#9dbaff';lc.shadowBlur=18;lc.fillStyle='#ffffff';lc.fillText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));label.position.copy(p.clone().multiplyScalar(1.06));label.position.y+=.18;label.scale.set(1.65,.31,1);root.add(label);nodes.push({mesh,item,glow,label});
  });
 
  const ray=new THREE.Raycaster();ray.params.Points.threshold=.12;
@@ -315,17 +330,23 @@ if(canvas){
  canvas.addEventListener('pointerup',e=>{
   dragging=false;
   if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){
+   const rect=canvas.getBoundingClientRect();mouse.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
    ray.setFromCamera(mouse,camera);
    const hits=ray.intersectObjects(nodes.map(n=>n.mesh));
    if(hits.length){
     const n=nodes.find(x=>x.mesh===hits[0].object);
-    if(typeof window.showEvent==='function')window.showEvent(data.indexOf(n.item));
-   }
+    if(typeof window.showEvent==='function')window.showEvent(data.indexOf(n.item));setZoom(false);
+   }else{const sphere=new THREE.Sphere(new THREE.Vector3(),2.45);if(ray.ray.intersectsSphere(sphere))setZoom(true);else setZoom(false)}
   }
   down=null;
  });
  canvas.addEventListener('pointercancel',()=>{dragging=false;down=null;});
- canvas.addEventListener('click',()=>{zoomEnabled=true;});
+ const help=canvas.parentElement.querySelector('.star-help');
+ function setZoom(v){zoomEnabled=v;canvas.parentElement.classList.toggle('zoom-active',v);if(help)help.textContent=v?'缩放已启用 · 滚轮缩放 · 点击外部或 Esc 退出':'拖动旋转 · 点击星球启用缩放 · 默认滚轮浏览页面'}
+ setZoom(false);
+ document.addEventListener('pointerdown',e=>{if(e.target!==canvas)setZoom(false)},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setZoom(false)});
+ window.addEventListener('hashchange',()=>setZoom(false));
  canvas.addEventListener('wheel',e=>{
   if(!zoomEnabled)return;
   e.preventDefault();camera.position.z=Math.max(4.8,Math.min(10,camera.position.z+e.deltaY*.004));
@@ -339,7 +360,7 @@ if(canvas){
   requestAnimationFrame(animate);
   if(!canvas.clientWidth)return;
   if(!dragging){root.rotation.y+=.00048;innerCloud.rotation.y-=.00008;}
-  renderer.render(scene,camera);
+  nodes.forEach((n,i)=>{n.glow.material.opacity=.55+.25*Math.sin(performance.now()/800+i);const wp=n.mesh.getWorldPosition(new THREE.Vector3());n.label.material.opacity=wp.z>0?1:.15});renderer.render(scene,camera);
  }
  animate();
 }</script></body></html>
