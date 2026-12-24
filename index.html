@@ -449,7 +449,7 @@ if(location.hash.startsWith('#organizer'))route();
 </style>
 <script>
 (()=>{
-let expanded=true,days=7;
+let expanded=/\/org(Manage|Publish)$/.test(location.hash),days=7;
 const colors=['#7869e8','#e9ad58','#59b7a0','#a6afc5'];
 const vals=()=>days===7?[82,125,96,168,145,218,186]:[320,410,380,520,610,740,690];
 const labels=()=>days===7?['周一','周二','周三','周四','周五','周六','周日']:['1日','5日','10日','15日','20日','25日','30日'];
@@ -458,7 +458,7 @@ function donut(){let offset=0;const values=[12,3,5,8];return '<svg class="orgPlo
 window.orgDays22=v=>{days=+v;el('board').innerHTML=pages.orgHome()};
 pages.orgHome=()=>'<div class="orgIntro20"><h1>工作台</h1>'+links('orgPublish','＋ 发布竞赛','blue')+'</div><div class="orgMetrics20">'+[['已发布竞赛','12','Trophy','orgManage','#7567e8'],['累计报名人数','1,286','UsersRound','orgEnroll','#36a58a'],['待审核竞赛','3','ClipboardList','orgManage','#e8a14a'],['累计浏览量','8,642','Eye','orgManage','#6386db']].map(([t,n,i,k,c])=>'<button onclick="go(\''+k+'\')"><span class="metricIcon20" style="color:'+c+';background:'+c+'16">'+svg(i,22)+'</span><span>'+t+'</span><strong>'+n+'</strong></button>').join('')+'</div><div class="orgDash22">'+box('赛事报名趋势',plot(false),'<select aria-label="统计周期" onchange="orgDays22(this.value)"><option value="7" '+(days===7?'selected':'')+'>近7天</option><option value="30" '+(days===30?'selected':'')+'>近30天</option></select>')+box('竞赛状态分布',donut())+box('竞赛浏览趋势',plot(true))+box('热门竞赛排行','<div class="orgRank22">'+[['校园程序设计挑战赛',386],['人工智能应用创新赛',298],['软件项目实践赛',245],['大学生创新创业大赛',186]].map(([t,n])=>'<div><span>'+t+'</span><b>'+n+' 人</b><i><b style="width:'+n/386*100+'%"></b></i></div>').join('')+'</div>')+'</div><div class="orgDash22">'+box('近期赛事',recent(),more('orgManage'))+box('待处理事项',pending())+'</div>';
 function nav(){const n=el('roleNav');const b=[...n.querySelectorAll('button')].find(x=>x.textContent.trim()==='竞赛管理');if(!b)return;const active=/\/org(Manage|Publish)$/.test(location.hash);b.classList.toggle('active',active);const sub=document.createElement('div');sub.hidden=!expanded;sub.innerHTML=links('orgPublish',svg('FileText')+'发布竞赛','orgSub22 '+(location.hash.endsWith('/orgPublish')?'active':''));b.setAttribute('aria-expanded',String(expanded));b.onclick=()=>{expanded=!expanded;sub.hidden=!expanded;b.setAttribute('aria-expanded',String(expanded));if(expanded&&!location.hash.endsWith('/orgManage'))go('orgManage')};b.after(sub)}
-const prev=route;route=function(){prev();if(location.hash.startsWith('#organizer'))nav()};if(location.hash.startsWith('#organizer'))route();
+const prev=route;route=function(){if(!/\/org(Manage|Publish)$/.test(location.hash))expanded=false;prev();if(location.hash.startsWith('#organizer'))nav()};if(location.hash.startsWith('#organizer'))route();
 })();
 </script>
 <style>
