@@ -193,7 +193,7 @@ clock.closest('.clock15').innerHTML='<div class="countdown29"><strong id="countD
 const cv=el('physicsClock28'),cx=cv.getContext('2d'),R=145,C=150,colors28=['#ff9b69','#ffd17c','#dfff50','#bcecf2','#a9c6ad'];
 const bodies=Array.from({length:83},(_,i)=>({x:65+Math.random()*170,y:35+Math.random()*180,vx:0,vy:0,r:6+Math.random()*4,a:Math.random()*6.28,w:0,kind:i%4,color:colors28[i%5]}));
 let prev28=0,oldAngles28=null,spin29=0,lastCount29=0;function countdown29(){const today=new Date();today.setHours(0,0,0,0);const upcoming=[...records].map(i=>competitions[i]).filter(c=>c&&new Date(c.date+'T00:00:00')>=today).sort((a,b)=>a.date.localeCompare(b.date));const c=upcoming[0];el('countDays29').textContent=c?Math.round((new Date(c.date+'T00:00:00')-today)/86400000):'—';el('countTitle29').textContent=c?c.name:'暂无待参赛赛事';el('countHint29').textContent=c?'距离比赛还有 · 天（示例日期）':'添加参赛记录后显示倒计时'}
-function clockFrame28(t){requestAnimationFrame(clockFrame28);if(!cv.getClientRects().length){prev28=0;oldAngles28=null;return}const dt=Math.min(2,(t-(prev28||t-16))/16.67);prev28=t;if(t-lastCount29>500){countdown29();lastCount29=t}spin29+=dt*.065;const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=d.getHours()%12+min/60;const angles=[hr*Math.PI/6-Math.PI/2,min*Math.PI/30-Math.PI/2,sec*Math.PI/30-Math.PI/2+spin29],lens=[83,108,124];const old=oldAngles28||angles;oldAngles28=angles;
+function clockFrame28(t){requestAnimationFrame(clockFrame28);if(!cv.getClientRects().length){prev28=0;oldAngles28=null;return}const dt=Math.min(2,(t-(prev28||t-16))/16.67);prev28=t;if(t-lastCount29>500){countdown29();lastCount29=t}spin29+=dt*.0325;const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=d.getHours()%12+min/60;const angles=[hr*Math.PI/6-Math.PI/2,min*Math.PI/30-Math.PI/2,sec*Math.PI/30-Math.PI/2+spin29],lens=[83,108,124];const old=oldAngles28||angles;oldAngles28=angles;
 for(let step=0;step<3;step++){for(const p of bodies){p.vy+=.23*dt/3;p.x+=p.vx*dt/3;p.y+=p.vy*dt/3;p.a+=p.w*dt/3;p.vx*=.996;p.vy*=.996;p.w*=.98;let dx=p.x-C,dy=p.y-C,dist=Math.hypot(dx,dy);if(dist>R-p.r-3){let nx=dx/dist,ny=dy/dist;p.x=C+nx*(R-p.r-3);p.y=C+ny*(R-p.r-3);let v=p.vx*nx+p.vy*ny;if(v>0){p.vx-=1.35*v*nx;p.vy-=1.35*v*ny}p.w+=p.vx*.015}
 for(let j=0;j<3;j++){let a=angles[j],ux=Math.cos(a),uy=Math.sin(a),px=p.x-C,py=p.y-C,q=Math.max(j===2?-10:0,Math.min(lens[j],px*ux+py*uy)),dx=px-q*ux,dy=py-q*uy,dist=Math.hypot(dx,dy),limit=p.r+(j===2?1:3);if(dist<limit){let nx=dist>.001?dx/dist:-uy,ny=dist>.001?dy/dist:ux;p.x+=nx*(limit-dist);p.y+=ny*(limit-dist);let da=Math.atan2(Math.sin(a-old[j]),Math.cos(a-old[j])),speed=da*q/Math.max(.2,dt),hvx=-uy*speed,hvy=ux*speed,v=(p.vx-hvx)*nx+(p.vy-hvy)*ny;if(v<0){p.vx-=1.35*v*nx;p.vy-=1.35*v*ny;p.w+=v*.085}}}}
 for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){let p=bodies[i],q=bodies[j],dx=q.x-p.x,dy=q.y-p.y,dist=Math.hypot(dx,dy),limit=p.r+q.r;if(dist<limit&&dist>.001){let nx=dx/dist,ny=dy/dist,k=(limit-dist)*.5;p.x-=nx*k;p.y-=ny*k;q.x+=nx*k;q.y+=ny*k;let v=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(v<0){let f=-v*.8;p.vx-=nx*f;p.vy-=ny*f;q.vx+=nx*f;q.vy+=ny*f;p.w+=f*.02;q.w-=f*.02}}}}
@@ -292,9 +292,9 @@ if(canvas){
 
  let seed=20261218;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- const palette=[0x5379c7,0x4269c4,0x9872c7,0x399ab7,0x359e98,0xb875ae,0x7796bd];
+ const palette=[0x496dff,0x7958f5,0x9c5ce9,0x19a9e6,0x25c5c4,0xe77dc9,0x6595ff];
  function makeCloud(count,mode){
-  const pos=[],col=[];
+  const pos=[],col=[],sizes=[],phases=[];
   for(let i=0;i<count;i++){
    const y=random()*2-1,theta=random()*Math.PI*2;
    const planar=Math.sqrt(1-y*y);
@@ -306,20 +306,24 @@ if(canvas){
    pos.push(x,y*radius,z);
    const c=new THREE.Color(palette[Math.floor(random()*palette.length)]);
    const variation=.76+random()*.5;c.multiplyScalar(variation);
-   col.push(c.r,c.g,c.b);
+   col.push(c.r,c.g,c.b);sizes.push((mode==='shell'?3.4:2.7)*(0.65+random()*1.35));phases.push(random()*6.283);
   }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  const mat=new THREE.PointsMaterial({
-   size:mode==='shell'?.085:.063,
-   map:particleMap,vertexColors:true,transparent:true,opacity:mode==='shell'?.92:.58,
-   alphaTest:.015,depthWrite:false,blending:THREE.NormalBlending,sizeAttenuation:true
-  });
+  geo.setAttribute('aSize',new THREE.Float32BufferAttribute(sizes,1));
+  geo.setAttribute('aPhase',new THREE.Float32BufferAttribute(phases,1));
+  const mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uDpr:{value:renderer.getPixelRatio()},uOpacity:{value:mode==='shell'?.9:.65}},vertexShader:`
+attribute float aSize;attribute float aPhase;attribute vec3 color;varying vec3 vColor;varying float vGlow;uniform float uTime;uniform float uDpr;
+void main(){vec3 p=position;float wave=sin(uTime*1.15+aPhase+position.y*2.1);p*=1.0+wave*.023;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vColor=color;vGlow=.55+.45*sin(uTime*2.1+aPhase);gl_PointSize=clamp(aSize*uDpr*7.5/(-mv.z)*(1.+.28*wave),1.,13.);}
+`,fragmentShader:`
+varying vec3 vColor;varying float vGlow;uniform float uOpacity;
+void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float core=exp(-r*r*9.);float halo=exp(-r*r*2.8)*.38;gl_FragColor=vec4(mix(vColor,vec3(1.),core*.22),(core+halo)*uOpacity*(.55+.45*vGlow));}
+`,transparent:true,depthWrite:false,blending:THREE.NormalBlending});
   const cloud=new THREE.Points(geo,mat);root.add(cloud);return cloud;
  }
- const innerCloud=makeCloud(3100,'volume');
- const outerCloud=makeCloud(4200,'shell');
+ const innerCloud=makeCloud(3900,'volume');
+ const outerCloud=makeCloud(4800,'shell');
 
  // A few larger, softer light particles add depth without drawing an artificial outline.
  const sparklePositions=[],sparkleColors=[];
@@ -352,12 +356,12 @@ if(canvas){
   mesh.position.copy(p);root.add(mesh);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:particleMap,color,transparent:true,opacity:.75,depthWrite:false,blending:THREE.NormalBlending}));
   glow.position.copy(p);glow.scale.set(.43,.43,1);root.add(glow);
-  const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const lc=labelCanvas.getContext('2d');lc.font='bold 38px sans-serif';lc.textAlign='center';lc.textBaseline='middle';lc.shadowColor='#9dbaff';lc.shadowBlur=18;lc.fillStyle='#ffffff';lc.fillText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));label.position.copy(p.clone().multiplyScalar(1.06));label.position.y+=.18;label.scale.set(1.65,.31,1);root.add(label);nodes.push({mesh,item,glow,label});
+  const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const lc=labelCanvas.getContext('2d');lc.font='bold 38px sans-serif';lc.textAlign='center';lc.textBaseline='middle';lc.shadowColor='#ffffff';lc.shadowBlur=12;lc.strokeStyle='#ffffff';lc.lineWidth=5;lc.fillStyle='#344d8a';lc.strokeText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);lc.fillText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));label.position.copy(p.clone().multiplyScalar(1.06));label.position.y+=.18;label.scale.set(1.65,.31,1);root.add(label);nodes.push({mesh,item,glow,label});
  });
 
  const ray=new THREE.Raycaster();ray.params.Points.threshold=.12;
  const mouse=new THREE.Vector2(5,5),tip=document.getElementById('starTooltip');
- let dragging=false,down=null,last=null,zoomEnabled=false;
+ let dragging=false,down=null,last=null,zoomEnabled=false,velocityX=0,velocityY=0,lastFrame=0;
  canvas.addEventListener('pointerdown',e=>{
   dragging=true;down={x:e.clientX,y:e.clientY};last=down;
   canvas.setPointerCapture(e.pointerId);
@@ -366,8 +370,7 @@ if(canvas){
   const rect=canvas.getBoundingClientRect();
   mouse.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
   if(dragging&&last){
-   root.rotation.y+=(e.clientX-last.x)*.005;
-   root.rotation.x+=(e.clientY-last.y)*.005;
+   velocityY=(e.clientX-last.x)*.005;velocityX=(e.clientY-last.y)*.005;root.rotation.y+=velocityY;root.rotation.x+=velocityX;
    root.rotation.x=Math.max(-1.15,Math.min(1.15,root.rotation.x));
    last={x:e.clientX,y:e.clientY};return;
   }
@@ -414,8 +417,8 @@ if(canvas){
  function animate(){
   requestAnimationFrame(animate);
   if(!canvas.clientWidth)return;
-  if(!dragging&&!document.body.classList.contains('no-globe-motion17')){root.rotation.y+=.00048;innerCloud.rotation.y-=.00008;}
-  nodes.forEach((n,i)=>{n.glow.material.opacity=.55+.25*Math.sin(performance.now()/800+i);const wp=n.mesh.getWorldPosition(new THREE.Vector3());n.label.material.opacity=wp.z>0?1:.15});renderer.render(scene,camera);
+  const t=performance.now()/1000,dt=Math.min(.04,t-(lastFrame||t));lastFrame=t;const motion=!document.body.classList.contains('no-globe-motion17');if(motion){innerCloud.material.uniforms.uTime.value=t;outerCloud.material.uniforms.uTime.value=t;if(!dragging){root.rotation.y+=.085*dt+velocityY;root.rotation.x=Math.max(-1.15,Math.min(1.15,root.rotation.x+velocityX));velocityX*=.92;velocityY*=.92;innerCloud.rotation.y-=.025*dt;outerCloud.rotation.z=.035*Math.sin(t*.35);}}
+  nodes.forEach((n,i)=>{n.glow.material.opacity=.65+.3*Math.sin(performance.now()/650+i);n.glow.scale.setScalar(.48+.09*Math.sin(performance.now()/650+i));const wp=n.mesh.getWorldPosition(new THREE.Vector3());n.label.material.opacity=wp.z>0?1:.15});renderer.render(scene,camera);
  }
  animate();
 }</script>
