@@ -40,7 +40,7 @@ function route(){
  const items=nav.slice()
  if(key==='admin'&&['crawlerHome',...crawl].includes(id))items.splice(6,0,...crawl.map(k=>[k,'ChevronRight',workspacePages[k].title]))
  const [view,,name]=items.find(i=>i[0]===id)||nav[0]
- el('roleNav').innerHTML=items.map(([k,i,t])=>links(k,svg(i)+t,(k===view?'active ':'')+(crawl.includes(k)?'sub':''))).join('')
+ el('roleNav').innerHTML=items.filter(([k])=>key!=='organizer'||k!=='messages').map(([k,i,t])=>links(k,svg(i)+t,(k===view?'active ':'')+(crawl.includes(k)?'sub':''))).join('')
  el('who').innerHTML='<span class="face">'+user[0]+'</span>'+user+svg('ChevronDown',16)
  el('bell').onclick=()=>key==='admin'?go('adminReview'):key==='organizer'?go('messages'):go('calendar')
  document.title=(el('crumb').textContent=view===nav[0][0]?role+'工作台':name)+' · 竞赛星球'
