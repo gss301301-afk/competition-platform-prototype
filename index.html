@@ -292,7 +292,7 @@ if(canvas){
 
  let seed=20261218;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- const palette=[0x4d65ed,0x7651d8,0xa777e8,0x30b9e7,0x5ed6d0,0xe69cdb,0x83a8ff];
+ const palette=[0x759aff,0x9a82ff,0xb8a1ff,0x53cfff,0x71e9df,0xf4b0e6,0xc4dcff];
  function makeCloud(count,mode){
  const pos=[],col=[],sizes=[],phases=[];
  const centers=Array.from({length:15},()=>{const y=random()*2-1,a=random()*6.283,q=Math.sqrt(1-y*y);return new THREE.Vector3(q*Math.cos(a),y,q*Math.sin(a))});
@@ -300,23 +300,23 @@ if(canvas){
  const y=random()*2-1,a=random()*6.283,q=Math.sqrt(1-y*y);
  let p=new THREE.Vector3(q*Math.cos(a),y,q*Math.sin(a));
  if(random()<.72){const c=centers[i%centers.length];p=c.clone().addScaledVector(p,.16+random()*.62).normalize();}
- const radius=mode==='shell'?1.92+random()*.48:Math.pow(random(),.45)*2.12;
+ const radius=mode==='shell'?2.02+random()*.23:Math.pow(random(),.65)*2.05;
  p.multiplyScalar(radius);pos.push(p.x,p.y,p.z);
  const c=new THREE.Color(palette[Math.floor(random()*palette.length)]);col.push(c.r,c.g,c.b);
- sizes.push(.9+Math.pow(random(),3)*5.5);phases.push(random()*6.283);
+ sizes.push(1.8+Math.pow(random(),2)*5.8);phases.push(random()*6.283);
  }
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  geo.setAttribute('aSize',new THREE.Float32BufferAttribute(sizes,1));
  geo.setAttribute('aPhase',new THREE.Float32BufferAttribute(phases,1));
- const mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uDpr:{value:renderer.getPixelRatio()},uOpacity:{value:mode==='shell'?.88:.55}},vertexShader:`
+ const mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uDpr:{value:renderer.getPixelRatio()},uOpacity:{value:mode==='shell'?1:.75}},vertexShader:`
  attribute float aSize;attribute float aPhase;attribute vec3 color;varying vec3 vColor;varying float vGlow;varying float vDepth;uniform float uTime;uniform float uDpr;
- void main(){vec3 p=position;float w=sin(uTime*.8+aPhase+p.y*2.);p+=normalize(p)*w*.035;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vColor=color;vDepth=clamp((9.8+mv.z)/4.8,.12,1.);vGlow=.68+.32*sin(uTime*1.6+aPhase);gl_PointSize=clamp(aSize*uDpr*10./(-mv.z),1.,18.);}
+ void main(){vec3 p=position;float w=sin(uTime*.8+aPhase+p.y*2.);p+=normalize(p)*w*.035;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vColor=color;vDepth=clamp((10.1+mv.z)/4.7,.18,1.);vGlow=.68+.32*sin(uTime*1.6+aPhase);gl_PointSize=clamp(aSize*uDpr*10./(-mv.z),1.,18.);}
  `,fragmentShader:`
  varying vec3 vColor;varying float vGlow;varying float vDepth;uniform float uOpacity;
- void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float core=exp(-r*r*18.);float halo=exp(-r*r*4.)*.45*(1.-smoothstep(.65,1.,r));gl_FragColor=vec4(mix(vColor,vec3(1.),core*.65),(core+halo)*uOpacity*vGlow*vDepth);}
- `,transparent:true,depthWrite:false,blending:THREE.NormalBlending});
+ void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float core=exp(-r*r*9.);float halo=exp(-r*r*3.)*.7*(1.-smoothstep(.65,1.,r));gl_FragColor=vec4(mix(vColor,vec3(1.),core*.65),(core+halo)*uOpacity*vGlow*vDepth);}
+ `,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
  const cloud=new THREE.Points(geo,mat);root.add(cloud);return cloud;
  }
  const innerCloud=makeCloud(2300,'volume');
@@ -352,7 +352,7 @@ if(canvas){
   mesh.position.copy(p);root.add(mesh);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:particleMap,color,transparent:true,opacity:.75,depthWrite:false,blending:THREE.NormalBlending}));
   glow.position.copy(p);glow.scale.set(.43,.43,1);root.add(glow);
-  const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const lc=labelCanvas.getContext('2d');lc.font='bold 38px sans-serif';lc.textAlign='center';lc.textBaseline='middle';lc.shadowColor='#ffffff';lc.shadowBlur=12;lc.strokeStyle='#ffffff';lc.lineWidth=5;lc.fillStyle='#354baf';lc.strokeText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);lc.fillText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));label.position.copy(p.clone().multiplyScalar(1.06));label.position.y+=.18;label.scale.set(1.65,.31,1);root.add(label);nodes.push({mesh,item,glow,label});
+  const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=96;const lc=labelCanvas.getContext('2d');lc.font='bold 38px sans-serif';lc.textAlign='center';lc.textBaseline='middle';lc.shadowColor='#85aaff';lc.shadowBlur=20;lc.strokeStyle='#23355f';lc.lineWidth=2;lc.fillStyle='#ffffff';lc.strokeText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);lc.fillText(['蓝桥杯','计算机设计','数学建模','人工智能','创新创业','程序设计'][i],256,48);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));label.position.copy(p.clone().multiplyScalar(1.06));label.position.y+=.18;label.scale.set(1.65,.31,1);root.add(label);nodes.push({mesh,item,glow,label});
  });
 
  const ray=new THREE.Raycaster();ray.params.Points.threshold=.12;
@@ -546,4 +546,4 @@ const ai=window.orgAI26;window.orgAI26=()=>{ai();const f=el('orgForm21'),e=el('o
 const save=window.orgSave21;window.orgSave21=submit=>{orgSync27();const f=el('orgForm21');if(submit&&f&&!f.elements.detail.value.trim())return toast('请填写竞赛介绍');save(submit)};
 })();
 </script>
-<style>body.student-mode{--bg:#fdfcf9;background:var(--bg)}.student-mode .main,.student-mode .content{background:var(--bg)}.student-mode .topbar,.student-mode .star-section{background:#fffefa}.student-mode .comp-card,.student-mode .block,.student-mode .chatbox{background:#fffefa}.student-mode #home .star-section-head{display:none}.student-mode #home .student-search{width:100%;max-width:none;margin:0 0 28px;box-sizing:border-box}.student-mode #home .student-search input{flex:1;min-width:0}</style><style>.student-mode .studentPair28{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:24px;align-items:center;margin:0 0 20px}.student-mode .studentPair28 .star-section{margin:0;padding:0;border:0;box-shadow:none;background:transparent}.student-mode .studentPair28 .star-stage{background:radial-gradient(ellipse at 50% 48%,#d8dafa 0%,#e4e9fb 28%,#f1eff9 48%,#fdfcf9 76%);height:clamp(320px,40vw,490px)}.student-mode .studentPair28 .star-stage:after{background:none}.student-mode .studentPair28 .star-help{color:#758493}.student-mode .studentPair28 .clock15{background:transparent!important;border:0;box-shadow:none;padding:8px;min-width:0}.student-mode #physicsClock28{display:block;width:100%;max-width:340px;height:auto;margin:auto}.student-mode .topbar{background:var(--bg)}@media(max-width:720px){.student-mode .studentPair28{grid-template-columns:1fr;gap:8px}.student-mode #physicsClock28{max-width:230px}}</style><style>.student-mode .studentPair28 .clock15{background:#a5cfe3!important;border-radius:12px;padding:14px 16px 22px;color:#111}.countdown29{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}.countdown29 strong{font-size:clamp(52px,7vw,100px);font-weight:900;line-height:.9;letter-spacing:-.075em;color:#080808}.countdown29 div{padding-top:5px;min-width:0}.countdown29 b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.countdown29 small{display:block;font-size:11px;margin-top:5px;color:#243b45}.student-mode #physicsClock28{max-width:310px}</style></body></html>
+<style>body.student-mode{--bg:#fdfcf9;background:var(--bg)}.student-mode .main,.student-mode .content{background:var(--bg)}.student-mode .topbar,.student-mode .star-section{background:#fffefa}.student-mode .comp-card,.student-mode .block,.student-mode .chatbox{background:#fffefa}.student-mode #home .star-section-head{display:none}.student-mode #home .student-search{width:100%;max-width:none;margin:0 0 28px;box-sizing:border-box}.student-mode #home .student-search input{flex:1;min-width:0}</style><style>.student-mode .studentPair28{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:24px;align-items:center;margin:0 0 20px}.student-mode .studentPair28 .star-section{margin:0;padding:0;border:0;box-shadow:none;background:transparent}.student-mode .studentPair28 .star-stage{background:radial-gradient(ellipse at 50% 48%,#d8dafa 0%,#e4e9fb 28%,#f1eff9 48%,#fdfcf9 76%);height:clamp(320px,40vw,490px)}.student-mode .studentPair28 .star-stage:after{background:none}.student-mode .studentPair28 .star-help{color:#758493}.student-mode .studentPair28 .clock15{background:transparent!important;border:0;box-shadow:none;padding:8px;min-width:0}.student-mode #physicsClock28{display:block;width:100%;max-width:340px;height:auto;margin:auto}.student-mode .topbar{background:var(--bg)}@media(max-width:720px){.student-mode .studentPair28{grid-template-columns:1fr;gap:8px}.student-mode #physicsClock28{max-width:230px}}</style><style>.student-mode .studentPair28 .clock15{background:#a5cfe3!important;border-radius:12px;padding:14px 16px 22px;color:#111}.countdown29{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}.countdown29 strong{font-size:clamp(52px,7vw,100px);font-weight:900;line-height:.9;letter-spacing:-.075em;color:#080808}.countdown29 div{padding-top:5px;min-width:0}.countdown29 b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.countdown29 small{display:block;font-size:11px;margin-top:5px;color:#243b45}.student-mode #physicsClock28{max-width:310px}</style><style>.student-mode .studentPair28 .star-stage{background:radial-gradient(ellipse at 50% 48%,#172c58 0%,#182344 30%,#252e49 48%,#a5a9bb 67%,#fdfcf9 83%);border-radius:0}.student-mode .studentPair28 .star-help{color:#63718a}</style></body></html>
